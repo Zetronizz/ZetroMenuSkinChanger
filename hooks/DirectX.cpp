@@ -390,16 +390,7 @@ HRESULT __stdcall dPresent(IDXGISwapChain* __this, UINT SyncInterval, UINT Flags
         });
     }
 
-    if (CanDrawRadar())
-    {
-        ImGuiRenderer::Submit([]() { Radar::Render(); });
-    }
-    else State.HoveringOverAnyWindowButRadar = ImGui::GetIO().WantCaptureMouse;
-
-    if (CanDrawReplay())
-    {
-        ImGuiRenderer::Submit([]() { Replay::Render(); });
-    }
+    
 
     // Render in a separate thread
     std::async(std::launch::async, ImGuiRenderer::ExecuteQueue).wait();

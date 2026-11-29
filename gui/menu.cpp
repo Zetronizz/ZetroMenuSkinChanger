@@ -13,9 +13,6 @@
 #include "tabs/self_tab.h"
 #include "tabs/settings_tab.h"
 #include "tabs/tasks_tab.h"
-#ifdef _DEBUG
-#include "tabs/debug_tab.h"
-#endif
 #include "state.hpp"
 #include "gui-helpers.hpp"
 
@@ -32,9 +29,6 @@ namespace Menu {
 	static bool openSabotage = false;
 	static bool openDoors = false;
 	static bool openHost = false;
-#ifdef _DEBUG
-	static bool openDebug = false;
-#endif
 
 	struct SearchEntry {
 		std::string Name;
@@ -184,42 +178,7 @@ namespace Menu {
 
 			ImVec4 PanicCol = ImVec4(1.f, 0.f, 0.f, 1.f);
 			ImVec4 GreenCol = ImVec4(0.f, 1.f, 0.f, 1.f);
-			if (!isPanicWarning) {
-				ImGui::SetCursorPos(ImVec2(ImGui::GetWindowWidth() - 90 * State.dpiScale, ImGui::GetWindowHeight() - 20 * State.dpiScale));
-				if (ColoredButton(PanicCol, "Disable Menu")) {
-					isPanicWarning = State.PanicWarning;
-					if (!State.PanicWarning) {
-						State.PanicMode = true;
-						State.MIG_ThemeChanged = true;
-						if (State.ControlPet) State.DisableControlPetHand = true;
-						ReloadCurrentSceneIfNeeded();
-					}
-				}
-			}
-			else {
-				bool panicKeybind = State.KeyBinds.Toggle_Sicko != 0x00;
-				ImGui::SetCursorPos(ImVec2(ImGui::GetWindowWidth() - 90 * State.dpiScale, ImGui::GetWindowHeight() - 65 * State.dpiScale));
-				if (!panicKeybind) {
-					ImGui::TextColored(PanicCol, "No Panic");
-					ImGui::TextColored(PanicCol, "Keybind!");
-				}
-				else {
-					ImGui::TextColored(PanicCol, ("Press " + (std::string)KeyBinds::ToString(State.KeyBinds.Toggle_Sicko)).c_str());
-					ImGui::TextColored(PanicCol, ("to re-enable!"));
-				}
-				ImGui::TextColored(PanicCol, "Continue?");
-				if (ColoredButton(PanicCol, "Yes")) {
-					isPanicWarning = false;
-					State.PanicMode = true;
-					State.MIG_ThemeChanged = true;
-					if (State.ControlPet) State.DisableControlPetHand = true;
-					ReloadCurrentSceneIfNeeded();
-				}
-				ImGui::SameLine();
-				if (ColoredButton(GreenCol, "No")) {
-					isPanicWarning = false;
-				}
-			}
+			
 
 			if (firstRender) {
 				firstRender = false;
